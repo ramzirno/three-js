@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORM — Material Transformation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Page load overlay -->
+  <div id="intro-overlay"></div>
+
+  <!-- Three.js canvas (fixed, fullscreen) -->
+  <canvas id="canvas"></canvas>
+
+  <!-- Custom cursor -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Scrollable content sits above canvas -->
+  <div id="scroll-wrapper">
+
+    <!-- 01 · HERO ────────────────────────────── -->
+    <section class="section" id="s0">
+      <div class="text-block center" id="hero-text">
+        <div class="label">01 / STATE ZERO</div>
+        <h1>FORM</h1>
+        <p class="sub">One object. Five material states.<br>An unbroken transformation.</p>
+        <div class="scroll-hint">scroll to begin ↓</div>
+      </div>
+    </section>
+
+    <!-- 02 · ORIGINS ────────────────────────── -->
+    <section class="section" id="s1">
+      <div class="text-block left">
+        <div class="label">02 / Origins</div>
+        <h2>Raw.<br>Organic.<br>Unrefined.</h2>
+        <p>Before refinement exists only material —<br>
+        dense, porous, absorbing light without mercy.</p>
+      </div>
+    </section>
+
+    <!-- 03 · FORGE ──────────────────────────── -->
+    <section class="section" id="s2">
+      <div class="text-block right">
+        <div class="label">03 / Forge</div>
+        <h2>Tempered.<br>Precise.<br>Eternal.</h2>
+        <p>Heat and pressure collapse the atom.<br>
+        What was rough becomes mirror-sharp.</p>
+      </div>
+    </section>
+
+    <!-- 04 · SIGNAL ─────────────────────────── -->
+    <section class="section" id="s3">
+      <div class="text-block left">
+        <div class="label">04 / Signal</div>
+        <h2>Decoded.<br>Structural.<br>Pure data.</h2>
+        <p>Strip away the surface. What remains<br>
+        is skeleton — pure geometry.</p>
+      </div>
+    </section>
+
+    <!-- 05 · IGNITION (interactive) ─────────── -->
+    <section class="section tall" id="s4">
+      <div class="text-block right">
+        <div class="label">05 / Ignition</div>
+        <h2>Energy.<br>Plasma.<br>Alive.</h2>
+        <p>Move your cursor. The light responds.<br>
+        Matter becomes energy. Energy becomes form.</p>
+        <div class="interact-hint">← move cursor to interact →</div>
+      </div>
+    </section>
+
+    <!-- 06 · VOID ───────────────────────────── -->
+    <section class="section tall" id="s5">
+      <div class="text-block center" id="void-text">
+        <div class="label">06 / Void</div>
+        <h2 class="void-h">VOID</h2>
+        <p>All form returns to nothing.<br>And nothing becomes form again.</p>
+      </div>
+    </section>
+
+  </div><!-- /scroll-wrapper -->
+
+  <!-- Top progress bar -->
+  <div id="progress-bar"></div>
+
+  <!-- Side dot navigation -->
+  <nav id="dot-nav" aria-label="Section navigation">
+    <span class="dot active" data-index="0" title="Hero"></span>
+    <span class="dot" data-index="1" title="Origins"></span>
+    <span class="dot" data-index="2" title="Forge"></span>
+    <span class="dot" data-index="3" title="Signal"></span>
+    <span class="dot" data-index="4" title="Ignition"></span>
+    <span class="dot" data-index="5" title="Void"></span>
+  </nav>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <script src="main.js"></script>
+</body>
+</html>

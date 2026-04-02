@@ -1,0 +1,302 @@
+/* ═══════════════════════════════════════════════════
+   FORM — Material Transformation
+   style.css
+═══════════════════════════════════════════════════ */
+
+/* ── RESET ──────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── VARIABLES ──────────────────────────────────── */
+:root {
+  --ff-display : 'Bebas Neue', sans-serif;
+  --ff-mono    : 'Space Mono', monospace;
+  --clr-fg     : #ece7e1;
+  --clr-dim    : rgba(236, 231, 225, 0.28);
+  --clr-accent : #ff4422;
+  --clr-bg     : #060608;
+}
+
+/* ── BASE ───────────────────────────────────────── */
+html { font-size: 16px; }
+
+body {
+  background : var(--clr-bg);
+  color      : var(--clr-fg);
+  font-family: var(--ff-mono);
+  overflow-x : hidden;
+  cursor     : none;
+}
+
+/* ── GRAIN OVERLAY (premium texture) ───────────── */
+body::before {
+  content   : '';
+  position  : fixed;
+  inset     : 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity   : 0.032;
+  pointer-events: none;
+  z-index   : 50;
+  mix-blend-mode: overlay;
+}
+
+/* ── INTRO OVERLAY ──────────────────────────────── */
+#intro-overlay {
+  position: fixed;
+  inset    : 0;
+  background: #000;
+  z-index  : 2000;
+  pointer-events: none;
+}
+
+/* ── CANVAS ─────────────────────────────────────── */
+#canvas {
+  position: fixed;
+  inset   : 0;
+  width   : 100vw;
+  height  : 100vh;
+  z-index : 0;
+  display : block;
+}
+
+/* ── CUSTOM CURSOR ──────────────────────────────── */
+#cursor {
+  position      : fixed;
+  width         : 7px;
+  height        : 7px;
+  background    : var(--clr-fg);
+  border-radius : 50%;
+  pointer-events: none;
+  z-index       : 9999;
+  transform     : translate(-50%, -50%);
+  will-change   : left, top;
+  transition    : background 0.3s;
+}
+
+#cursor-ring {
+  position      : fixed;
+  width         : 32px;
+  height        : 32px;
+  border        : 1px solid rgba(236, 231, 225, 0.4);
+  border-radius : 50%;
+  pointer-events: none;
+  z-index       : 9998;
+  transform     : translate(-50%, -50%);
+  will-change   : left, top;
+  transition    : width 0.5s cubic-bezier(0.16,1,0.3,1),
+                  height 0.5s cubic-bezier(0.16,1,0.3,1),
+                  border-color 0.5s;
+}
+
+/* ── SCROLL WRAPPER ─────────────────────────────── */
+#scroll-wrapper {
+  position      : relative;
+  z-index       : 10;
+  pointer-events: none;
+}
+
+/* ── SECTIONS ───────────────────────────────────── */
+.section {
+  position: relative;
+  height  : 100vh;
+  display : flex;
+  align-items: center;
+}
+
+.section.tall { height: 150vh; }
+
+/* ── TEXT BLOCKS ────────────────────────────────── */
+.text-block {
+  position  : absolute;
+  max-width : 360px;
+}
+
+.text-block.left  { left : 7%; }
+.text-block.right { right: 7%; text-align: right; }
+
+.text-block.center {
+  left      : 0;
+  right     : 0;
+  margin    : 0 auto;
+  text-align: center;
+  max-width : 600px;
+}
+
+/* ── LABEL ──────────────────────────────────────── */
+.label {
+  font-family  : var(--ff-mono);
+  font-size    : 0.58rem;
+  letter-spacing: 0.3em;
+  color        : var(--clr-dim);
+  text-transform: uppercase;
+  margin-bottom: 1.0rem;
+}
+
+/* ── H1 — HERO TITLE ────────────────────────────── */
+h1 {
+  font-family   : var(--ff-display);
+  font-size     : clamp(7rem, 22vw, 17rem);
+  line-height   : 0.84;
+  letter-spacing: -0.01em;
+  color         : var(--clr-fg);
+  user-select   : none;
+}
+
+/* ── H2 — SECTION TITLES ────────────────────────── */
+h2 {
+  font-family   : var(--ff-display);
+  font-size     : clamp(3rem, 6.5vw, 5.5rem);
+  line-height   : 0.91;
+  letter-spacing: 0.04em;
+  color         : var(--clr-fg);
+  user-select   : none;
+}
+
+.void-h {
+  font-size: clamp(5.5rem, 16vw, 13rem);
+  letter-spacing: 0.08em;
+}
+
+/* ── BODY TEXT ──────────────────────────────────── */
+.text-block p {
+  font-size  : 0.68rem;
+  line-height: 2.1;
+  color      : var(--clr-dim);
+  margin-top : 1.1rem;
+  font-style : italic;
+}
+
+/* ── HERO SUBTITLE ──────────────────────────────── */
+.sub {
+  font-size    : 0.72rem  !important;
+  font-style   : normal   !important;
+  line-height  : 2.0      !important;
+  max-width    : 280px;
+  margin       : 1.3rem auto 0 !important;
+  color        : rgba(236, 231, 225, 0.38) !important;
+}
+
+/* ── SCROLL HINT ────────────────────────────────── */
+.scroll-hint {
+  font-size     : 0.54rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color         : rgba(236, 231, 225, 0.16);
+  margin-top    : 2.8rem;
+  animation     : hint-drift 3.2s ease-in-out infinite;
+}
+
+@keyframes hint-drift {
+  0%, 100% { opacity: 0.25; transform: translateY(0);  }
+  50%       { opacity: 0.80; transform: translateY(6px); }
+}
+
+/* ── INTERACTIVE HINT ───────────────────────────── */
+.interact-hint {
+  font-size     : 0.53rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color         : rgba(236, 231, 225, 0.13);
+  margin-top    : 1.8rem;
+  animation     : hint-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.13; }
+  50%       { opacity: 0.45; }
+}
+
+/* ── HERO ENTRANCE ANIMATION ────────────────────── */
+#hero-text {
+  animation: hero-emerge 2.0s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 1.2s; /* after intro overlay fades */
+}
+
+@keyframes hero-emerge {
+  from { opacity: 0; transform: translateY(48px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── PROGRESS BAR ───────────────────────────────── */
+#progress-bar {
+  position  : fixed;
+  top       : 0;
+  left      : 0;
+  height    : 1px;
+  width     : 0%;
+  background: linear-gradient(90deg, #ff4422 0%, #ffaa00 55%, #ffffff 100%);
+  z-index   : 1000;
+  transition: width 0.12s linear;
+}
+
+/* ── DOT NAVIGATION ─────────────────────────────── */
+#dot-nav {
+  position      : fixed;
+  right         : 26px;
+  top           : 50%;
+  transform     : translateY(-50%);
+  z-index       : 500;
+  display       : flex;
+  flex-direction: column;
+  gap           : 14px;
+  pointer-events: auto;
+}
+
+.dot {
+  display       : block;
+  width         : 5px;
+  height        : 5px;
+  border-radius : 50%;
+  background    : rgba(236, 231, 225, 0.18);
+  cursor        : pointer;
+  transition    : background 0.45s, transform 0.45s;
+}
+
+.dot:hover {
+  background: rgba(236, 231, 225, 0.55);
+  transform : scale(1.4);
+}
+
+.dot.active {
+  background: var(--clr-fg);
+  transform : scale(1.7);
+}
+
+/* ── CORNER MARK ────────────────────────────────── */
+body::after {
+  content       : 'FORM © 2025';
+  position      : fixed;
+  bottom        : 28px;
+  left          : 32px;
+  font-family   : var(--ff-mono);
+  font-size     : 0.5rem;
+  letter-spacing: 0.2em;
+  color         : rgba(236, 231, 225, 0.12);
+  z-index       : 100;
+  pointer-events: none;
+}
+
+/* ── RESPONSIVE ─────────────────────────────────── */
+@media (max-width: 768px) {
+  .text-block.right {
+    right     : auto;
+    left      : 6%;
+    text-align: left;
+  }
+
+  .text-block.left  { left: 6%; }
+
+  h2 { font-size: 2.6rem; }
+
+  #dot-nav { display: none; }
+
+  body::after { display: none; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 5.5rem; }
+  .void-h { font-size: 4.5rem; }
+}
